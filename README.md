@@ -28,3 +28,8 @@ and an entry in `catalogue.json`.
 KageOS shows the Compose file before installing, checks it with the Compose
 parser, and warns about privileged containers, host networking and mounts
 of system folders. Templates that need those are not accepted here.
+
+## Licence
+
+The templates are released under the [MIT licence](LICENSE). Each app keeps
+its own licence.
