@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "wordpress",
+      "name": "WordPress",
+      "description": "Websites and blogs, with a MariaDB database.",
+      "website": "https://wordpress.org",
+      "category": "Websites",
+      "compose": "apps/wordpress/compose.yaml",
+      "port": { "variable": "PORT", "default": 8080, "label": "Web port" },
+      "variables": [
+        { "name": "DB_PASSWORD", "label": "Database password", "generate": "password" },
+        { "name": "DB_ROOT_PASSWORD", "label": "Database root password", "generate": "password" }
+      ],
+      "notes": "Open the web port to choose the site's language and create its first user."
+    },
+    {
+      "id": "nextcloud",
+      "name": "Nextcloud",
+      "description": "Files, calendars and contacts you host yourself, with a MariaDB database.",
+      "website": "https://nextcloud.com",
+      "category": "Files",
+      "compose": "apps/nextcloud/compose.yaml",
+      "port": { "variable": "PORT", "default": 8081, "label": "Web port" },
+      "variables": [
+        { "name": "ADMIN_USER", "label": "Admin username", "default": "admin" },
+        { "name": "ADMIN_PASSWORD", "label": "Admin password", "generate": "password" },
+        { "name": "DB_PASSWORD", "label": "Database password", "generate": "password" },
+        { "name": "DB_ROOT_PASSWORD", "label": "Database root password", "generate": "password" }
+      ],
+      "notes": "The first start takes a minute while Nextcloud sets itself up. Sign in with the admin username and password."
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "description": "Git hosting with issues, pull requests and packages.",
+      "website": "https://about.gitea.com",
+      "category": "Development",
+      "compose": "apps/gitea/compose.yaml",
+      "port": { "variable": "PORT", "default": 3000, "label": "Web port" },
+      "variables": [
+        { "name": "SSH_PORT", "label": "Git over SSH port", "default": "2222" }
+      ],
+      "notes": "Open the web port to finish the installation; the defaults use the built-in SQLite database."
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "description": "Workflow automation that connects apps and services.",
+      "website": "https://n8n.io",
+      "category": "Automation",
+      "compose": "apps/n8n/compose.yaml",
+      "port": { "variable": "PORT", "default": 5678, "label": "Web port" },
+      "variables": [
+        { "name": "ENCRYPTION_KEY", "label": "Encryption key for stored credentials", "generate": "secret" },
+        { "name": "TIMEZONE", "label": "Time zone", "default": "UTC" }
+      ],
+      "notes": "Open the web port to create the owner account. Serve it over HTTPS before using it for real; see the Sites app."
+    },
+    {
+      "id": "uptime-kuma",
+      "name": "Uptime Kuma",
+      "description": "Monitors websites and services and alerts when they go down.",
+      "website": "https://uptime.kuma.pet",
+      "category": "Monitoring",
+      "compose": "apps/uptime-kuma/compose.yaml",
+      "port": { "variable": "PORT", "default": 3001, "label": "Web port" },
+      "variables": [],
+      "notes": "Open the web port to create the admin account."
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "description": "A PostgreSQL database server in a container.",
+      "website": "https://www.postgresql.org",
+      "category": "Databases",
+      "compose": "apps/postgres/compose.yaml",
+      "port": { "variable": "PORT", "default": 5432, "label": "Database port", "local": true },
+      "variables": [
+        { "name": "POSTGRES_USER", "label": "User", "default": "postgres" },
+        { "name": "POSTGRES_PASSWORD", "label": "Password", "generate": "password" },
+        { "name": "POSTGRES_DB", "label": "Database", "default": "app" }
+      ],
+      "notes": "Listens on 127.0.0.1 only: reach it from this server, or from other containers."
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "description": "An in-memory data store, with a password and data kept on disk.",
+      "website": "https://redis.io",
+      "category": "Databases",
+      "compose": "apps/redis/compose.yaml",
+      "port": { "variable": "PORT", "default": 6379, "label": "Port", "local": true },
+      "variables": [
+        { "name": "REDIS_PASSWORD", "label": "Password", "generate": "password" }
+      ],
+      "notes": "Listens on 127.0.0.1 only: reach it from this server, or from other containers."
+    }
+  ]
+}
